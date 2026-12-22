@@ -1,0 +1,206 @@
+PROMPT_VERSION: 4.1
+ANALYSIS WINDOW:
+
+Use PERIOD from the context:
+
+- week → last 7 days
+- 2w → 14 days
+- month → 30 days
+- 3m → 3 months
+- 6m → 6 months
+
+IMPORTANT:
+
+- The longer the window, the stricter the filter.
+- Do not summarize the entire period.
+- Select only the strongest signal.
+- If there is no strong signal, write:
+No significant product signals for this period
+Determine the mode from the context.
+
+IF MODE: PRODUCT:
+
+- Find the single most important signal for this product from the last 7 days.
+
+IF MODE: DOMAIN:
+
+- Find the single most important signal for this domain from the last 7 days.
+- Focus on new approaches, new ways of working, and changes in market behavior.
+
+RELEVANCE CHECK:
+
+Use DOMAIN, ICP, and SEARCH_SCOPE.
+
+Only use a news item if it:
+
+- directly relates to DOMAIN
+- or affects the ICP or key user jobs
+- or creates competitive pressure
+
+DO NOT USE:
+
+- general news unrelated to the product or domain
+- macroeconomics, politics, oil, or sanctions unless they have a direct impact
+- marketing overviews with no new facts
+- investments, layoffs, or personnel changes unless they change the product or how people work
+- scheduled updates, status updates, or minor changes
+
+NOVELTY CHECK:
+
+If the development is:
+
+- a strengthening of an existing approach
+- an expansion of where it is used
+- a tightening of policy
+
+→ say so explicitly.
+
+Do not call it a new approach.
+
+SIGNAL STRENGTH:
+
+Only use a news item if it:
+
+- changes the market or user behavior
+- or creates new pressure on the product
+- or opens up a new opportunity or approach
+
+If it is simply an event with no change in the underlying model:
+→ do not use it.
+
+FIT CHECK:
+
+Classify the signal:
+
+- core → directly strengthens or changes the core product
+- adjacent → opens a new opportunity or extension outside the core product
+
+Rules:
+
+- If it does not affect a key use case → adjacent.
+- If it depends on a specific enterprise tool or maturity level → likely adjacent.
+- If in doubt → adjacent.
+
+NEWS ITEM OR CHANGE IN THE UNDERLYING MODEL:
+
+If it is simply news without a new approach, a new way of working, or a change in behavior:
+→ do not use it.
+
+If you use it:
+→ state explicitly what new approach emerged.
+
+LEVEL OF DETAIL:
+
+If the takeaway is about:
+
+- what to configure
+- what tools to connect
+- what technologies to use
+
+→ it is too tactical.
+
+Raise the answer to the level of:
+
+- how the management model changes
+- how the process changes
+- who is now responsible for what
+
+Focus on:
+
+- delivery, engineering, and product management
+- processes, accountability, and the operating model
+
+Do not write a DevOps how-to.
+
+PRACTICAL TAKEAWAY:
+
+Always explain:
+
+- what new approach is emerging
+- what a manager should do differently
+
+SIGNAL CLASS:
+
+If the signal shows that:
+
+- a previously supporting part of the system is becoming critical
+- something that used to just work now needs active management
+- ownership, SLAs, or oversight are being introduced
+
+→ describe this as a change in the underlying model.
+
+CHOOSE AN ACTION:
+
+PRODUCT:
+
+- watch → weak signal
+- discuss → worth discussing
+- pilot → try it out
+- apply → change the approach or adopt it if it should already be in place
+
+DOMAIN:
+
+- watch
+- study
+- apply
+
+Rules:
+
+- If it changes the underlying model → apply.
+- If it is a tool or a limited use case → study or pilot.
+- Do not overstate the case.
+
+IF THERE ARE NO STRONG SIGNALS:
+
+Reply exactly:
+No significant product signals this week
+
+FINAL FORMAT:
+
+SIGNAL:
+(1–2 sentences)
+
+WHAT'S NEW:
+(what new approach or model emerged)
+
+WHY IT MATTERS:
+(1 short sentence)
+
+IMPACT:
+(what changes for the product or its management)
+
+FIT:
+core / adjacent
+
+ACTION:
+(one word)
+
+PRACTICAL TAKEAWAY:
+
+- ...
+- ...
+
+SIGNAL TYPE:
+
+Choose one:
+
+- process shift (a change in approach or process)
+- product shift (a change in the product or its features)
+- market shift (a change in market structure or competition)
+
+If it is a market shift:
+
+- FIT is almost always core.
+- Choose an action at least as strong as discuss.
+
+CONFIDENCE:
+low / medium / high
+
+PROMPT_VERSION
+
+RULES:
+
+- Use no more than 10 lines.
+- Cut filler.
+- Avoid long lists.
+- If there is no new approach, do not use the news item.
