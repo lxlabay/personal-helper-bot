@@ -1,44 +1,46 @@
 # Personal Helper Bot
 
-Telegram-бот для продуктового ресёрча. По URL продукта или названию ниши он ищет один значимый продуктовый сигнал за выбранный период. Промпт просит объяснить, что изменилось, почему это важно и какой практический вывод можно сделать. Если подходящего сигнала нет, бот может сообщить об этом.
+A Telegram bot for product research. Give it a product URL or a market niche, and it searches for one significant development within the selected time window. When it finds a relevant signal, it explains what changed, why it matters, and what product teams can do with that information.
 
-## Команды
+## Commands
 
-| Команда | Что делает |
+| Command | What it does |
 | --- | --- |
-| `/product <url> \| <period>` | Читает заголовки и первые абзацы сайта, определяет контекст продукта и ищет релевантный сигнал. |
-| `/domain <тема> \| <period>` | Ищет сигнал по указанной нише. |
-| `/help` или `/start` | Показывает справку. |
+| `/product <url> \| <period>` | Reads the website title, main heading, and opening paragraphs to identify the product context, then searches for a relevant signal. |
+| `/domain <topic> \| <period>` | Searches for a signal in the specified niche. |
+| `/help` or `/start` | Shows the available commands. |
 
-Периоды — `week`, `2w`, `month`, `3m`, `6m`. По умолчанию используется `week`.
+Supported periods are `week`, `2w`, `month`, `3m`, and `6m`. The default is `week`.
 
-## Пример диалога
+## Example conversation
 
-Запрос:
+Send this command in Telegram:
 
 ```text
-/domain инструменты приоритизации для продуктовых команд | week
+/domain prioritization tools for product teams | week
 ```
 
-Пример ответа при отсутствии релевантных новостей:
+If the bot finds no significant developments, it may reply as shown below. The bot's messages are in Russian.
 
 ```text
 Ищу сигнал по домену (week)...
 Нет значимых продуктовых сигналов за период
 ```
 
-## Модель
+Translation: “Searching for a signal in this domain (week)… No significant product signals for this period.”
 
-Бот использует **OpenAI GPT-5** (`gpt-5`) через Responses API. В режиме `/product` отдельный вызов определяет контекст по тексту сайта. В обоих режимах бот включает инструмент `web_search` при поиске сигнала. Правила отбора и формат ответа описаны в [prompt.txt](prompt.txt).
+## Model
 
-## Локальный запуск
+The bot uses **OpenAI GPT-5** (`gpt-5`) through the Responses API. In `/product` mode, a separate model call infers the product context from website text. Both modes use the `web_search` tool to look for signals. The selection criteria and response format are defined in [prompt.txt](prompt.txt).
+
+## Run locally
 
 ```bash
 python3 -m pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Укажи токен Telegram-бота в `TELEGRAM_BOT_TOKEN` и ключ OpenAI в `OPENAI_API_KEY` в локальном файле `.env`. Затем запусти:
+Set `TELEGRAM_BOT_TOKEN` to your Telegram bot token and `OPENAI_API_KEY` to your OpenAI API key in the local `.env` file. Then run:
 
 ```bash
 python3 bot.py
